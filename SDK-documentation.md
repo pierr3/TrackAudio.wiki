@@ -87,6 +87,8 @@ The following packets are available and will be sent by TrackAudio automatically
 
 ## HTTP Endpoints
 
+**/!\ The HTTP endpoint is deprecated, please use websockets /!\**
+
 The following endpoints are implemented
 
 ```bash
