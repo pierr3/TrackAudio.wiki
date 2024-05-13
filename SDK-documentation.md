@@ -67,7 +67,7 @@ The following packets are available and will be sent by TrackAudio automatically
 {
   "type": "kTxBegin",
   "value": {
-    "frequenciesHz": [123000000, 118000000]
+    "pFrequenciesHz": [123000000, 118000000]
   }
 }
 ```
@@ -80,13 +80,10 @@ The following packets are available and will be sent by TrackAudio automatically
 {
   "type": "kTxEnd",
   "value": {
-    "frequenciesHz": [123000000, 118000000]
+    "pFrequenciesHz": [123000000, 118000000]
   }
 }
 ```
-
-
-
 
 ## HTTP Endpoints
 
