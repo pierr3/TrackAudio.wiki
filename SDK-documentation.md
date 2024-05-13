@@ -72,6 +72,20 @@ The following packets are available and will be sent by TrackAudio automatically
 }
 
 
+#### Example of kTxEnd message:**
+- **@type**: the type of the message
+- **@value**: the frequencies which are being transmitted on
+- **JSON**: 
+```json
+{
+  "type": "kTxEnd",
+  "value": {
+    "frequenciesHz": [123000000, 118000000]
+  }
+}
+
+
+
 
 ## HTTP Endpoints
 
