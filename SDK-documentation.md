@@ -70,7 +70,7 @@ The following packets are available and will be sent by TrackAudio automatically
     "frequenciesHz": [123000000, 118000000]
   }
 }
-
+```
 
 #### Example of kTxEnd message:**
 - **@type**: the type of the message
@@ -83,6 +83,7 @@ The following packets are available and will be sent by TrackAudio automatically
     "frequenciesHz": [123000000, 118000000]
   }
 }
+```
 
 
 
