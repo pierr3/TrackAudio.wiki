@@ -59,7 +59,7 @@ The following packets are available and will be sent by TrackAudio automatically
 }
 ```
 
-#### Example of kTxBegin message:**
+#### Example of kTxBegin message:
 - **@type**: the type of the message
 - **@value**: the frequencies which are being transmitted on
 - **JSON**: 
@@ -72,7 +72,7 @@ The following packets are available and will be sent by TrackAudio automatically
 }
 ```
 
-#### Example of kTxEnd message:**
+#### Example of kTxEnd message:
 - **@type**: the type of the message
 - **@value**: the frequencies which are being transmitted on
 - **JSON**: 
@@ -87,7 +87,7 @@ The following packets are available and will be sent by TrackAudio automatically
 
 ## HTTP Endpoints
 
-**/!\ The HTTP endpoint is deprecated, please use websockets /!\**
+/!\ **The HTTP endpoint is deprecated, please use websockets** /!\ 
 
 The following endpoints are implemented
 
