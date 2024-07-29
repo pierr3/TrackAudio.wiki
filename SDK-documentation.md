@@ -6,7 +6,11 @@ The following messages are sent by TrackAudio to the connected websocket clients
 
 ### `kVoiceConnectedState`
 
-Sent when the TrackAudio voice connection state changes.
+Sent when the TrackAudio voice connection state changes. The following value properties are sent:
+
+| Property  | Description                 |
+| --------- | --------------------------- |
+| connected | True if voice is connected. |
 
 ```json
 {
@@ -19,7 +23,16 @@ Sent when the TrackAudio voice connection state changes.
 
 ### `kStationStateUpdate`
 
-Sent whenever an individual station's state updates.
+Sent whenever an individual station's state updates. The following value properties are sent:
+
+| Property  | Description                                       |
+| --------- | ------------------------------------------------- |
+| frequency | The frequency of the station whose state updated. |
+| headset   | True if the audio is routed to the headset.       |
+| rx        | True if rx is enabled.                            |
+| tx        | True if tx is enabled.                            |
+| xc        | True if xc is enabled.                            |
+| xca       | True if xca is enabled.                           |
 
 ```json
 {
@@ -37,7 +50,11 @@ Sent whenever an individual station's state updates.
 
 ### `kStationStates`
 
-Sent in response to a `kGetStationStates` message and provides an array of `kStationStateUpdate` information for all current stations in TrackAudio.
+Sent in response to a `kGetStationStates` message. The following value properties are sent:
+
+| Property | Description                                                                     |
+| -------- | ------------------------------------------------------------------------------- |
+| stations | An array of `kStationStateUpdate` messages, one for each station in TrackAudio. |
 
 ```json
 {
@@ -97,13 +114,18 @@ Sent when any station stops transmitting.
 
 ### `kRxBegin`
 
-Sent when a frequency receives an incoming transmission.
+Sent when a frequency receives an incoming transmission. The following value properties are sent:
+
+| Property  | Description                                              |
+| --------- | -------------------------------------------------------- |
+| callsign  | The callsign making the transmission.                    |
+| frequency | The frequency of the station receiving the transmission. |
 
 ```json
 {
   "type": "kRxBegin",
   "value": {
-    "callsign": "KSEA_ATIS",
+    "callsign": "ASA49",
     "pFrequencyHz": 118000000
   }
 }
@@ -111,7 +133,12 @@ Sent when a frequency receives an incoming transmission.
 
 ### `kRxEnd`
 
-Sent when a frequency stops receiving an incoming transmission.
+Sent when a frequency stops receiving an incoming transmission. The following value properties are sent:
+
+| Property  | Description                                              |
+| --------- | -------------------------------------------------------- |
+| callsign  | The callsign that stopped transmitting.                  |
+| frequency | The frequency of the station receiving the transmission. |
 
 ```json
 {
