@@ -144,7 +144,7 @@ Sent when a frequency stops receiving an incoming transmission. The following va
 {
   "type": "kRxEnd",
   "value": {
-    "callsign": "KSEA_ATIS",
+    "callsign": "ASA49",
     "pFrequencyHz": 118000000
   }
 }
