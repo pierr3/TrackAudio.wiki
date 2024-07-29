@@ -1,37 +1,134 @@
-## Introduction
+TrackAudio provides a websocket interface at `ws://0.0.0.0:49080/ws` to receive state updates and interact with TrackAudio. For an example of using the websocket interface see the [StreamDeck-TrackAudio project](https://github.com/neilenns/streamdeck-trackaudio).
 
-TrackAudio features a simple interface to allow you to read in real time which stations are transmitting on all the channels you are listening to. This can be useful in the development of a Radio Direction Finder tool, for example.
+## Outgoing messages
 
-## Server Interface
+The following messages are sent by TrackAudio to the connected websocket clients.
 
-TrackAudio run an HTTP server on 0.0.0.0:49080 (see below to change the port). 
+### `kVoiceConnectedState`
 
-## Websocket endpoint and messages
+Sent when the TrackAudio voice connection state changes.
 
-TrackAudio runs a websocket server on `ws://0.0.0.0:49080/ws`
+```json
+{
+  "type": "kVoiceConnectedState",
+  "value": {
+    "connected": true
+  }
+}
+```
 
-The following packets are available and will be sent by TrackAudio automatically when the relevant event occurs. Upon connection, TrackAudio will immediately send a kFrequencyStateUpdate message with the current status of all frequencies. All frequencies in the WebSocket endpoint are in Hertz
+### `kStationStateUpdate`
 
-#### Example of kRxBegin message:
-- **@type**: the type of the message
-- **@value**: the callsign of the station (pilot or ATC) who started transmitting the radio, and the frequency which is being transmitted on
-- **JSON**: 
-  ```json
-  {"type": "kRxBegin", "value": {"callsign": "AFR001", "pFrequencyHz": 123000000}}
-  ```
+Sent whenever an individual station's state updates.
 
-#### Example of kRxEnd message:
-- **@type**: the type of the message
-- **@value**: the callsign of the station (pilot or ATC) who stopped transmitting the radio, and the frequency which was being transmitted on
-- **JSON**: 
-  ```json
-  {"type": "kRxEnd", "value": {"callsign": "AFR001", "pFrequencyHz": 123000000}}
-  ```
+```json
+{
+  "type": "kStationStateUpdate",
+  "value": {
+    "frequency": 119900000,
+    "headset": true,
+    "rx": true,
+    "tx": true,
+    "xc": false,
+    "xca": false
+  }
+}
+```
 
-#### Example of kFrequencyStateUpdate message:
-- **@type**: the type of the message
-- **@value**: The state of each frequency being used in VectorAudio, separated in frequencies that are RX, TX, or XC or multiple of those.
-- **JSON**: 
+### `kStationStates`
+
+Sent in response to a `kGetStationStates` message and provides an array of `kStationStateUpdate` information for all current stations in TrackAudio.
+
+```json
+{
+  "type": "kStationStates",
+  "value": {
+    "stations": [
+      {
+        "type": "kStationStateUpdate",
+        "value": {
+          "callsign": "SEA_E_TWR",
+          "frequency": 119900000,
+          "headset": true,
+          "rx": true,
+          "tx": true,
+          "xc": false,
+          "xca": false
+        }
+      },
+      {
+        "type": "kStationStateUpdate",
+        "value": {
+          "callsign": "SEA_DEL",
+          "frequency": 128000000,
+          "headset": true,
+          "rx": false,
+          "tx": false,
+          "xc": false,
+          "xca": false
+        }
+      }
+    ]
+  }
+}
+```
+
+### `txBegin`
+
+Sent when any station starts transmitting.
+
+```json
+{
+  "type": "kTxBegin",
+  "value": {}
+}
+```
+
+### `txEnd`
+
+Sent when any station stops transmitting.
+
+```json
+{
+  "type": "kTxEnd",
+  "value": {}
+}
+```
+
+### `kRxBegin`
+
+Sent when a frequency receives an incoming transmission.
+
+```json
+{
+  "type": "kRxBegin",
+  "value": {
+    "callsign": "KSEA_ATIS",
+    "pFrequencyHz": 118000000
+  }
+}
+```
+
+### `kRxEnd`
+
+Sent when a frequency stops receiving an incoming transmission.
+
+```json
+{
+  "type": "kRxEnd",
+  "value": {
+    "callsign": "KSEA_ATIS",
+    "pFrequencyHz": 118000000
+  }
+}
+```
+
+### `kFrequencyStateUpdate`
+
+> [!WARNING]
+> This event is only sent for backwards compatibility. New code should track `kStationStateUpdate` messages instead.
+
+Sent whenever a station state changes.
 
 ```json
 {
@@ -39,55 +136,79 @@ The following packets are available and will be sent by TrackAudio automatically
   "value": {
     "rx": [
       {
-        "pFrequencyHz": 118775000,
-        "pCallsign": "EDDF_S_TWR"
+        "pCallsign": "KSEA_ATIS",
+        "pFrequencyHz": 118000000
+      },
+      {
+        "pCallsign": "SEA_E_TWR",
+        "pFrequencyHz": 119900000
       }
     ],
-    "tx": [
-      {
-        "pFrequencyHz": 119775000,
-        "pCallsign": "EDDF_N_TWR"
-      }
-    ],
-    "xc": [
-      {
-        "pFrequencyHz": 121500000,
-        "pCallsign": "EDDF_S_GND"
-      }
-    ]
+    "tx": [],
+    "xc": []
   }
 }
 ```
 
-#### Example of kTxBegin message:
-- **@type**: the type of the message
-- **@value**: the frequencies which are being transmitted on
-- **JSON**: 
+## Incoming messages
+
+The following messages can be sent to TrackAudio to trigger state changes or to request state information.
+
+## `kSetStationState`
+
+Sets the states on the specified station. The following value properties are supported:
+
+| Property  | Description                                                                 |
+| --------- | --------------------------------------------------------------------------- |
+| frequency | The frequency of the station to set the state on. Required.                 |
+| rx        | The new value for the rx state. Can be `true`, `false`, or `"toggle"`.      |
+| tx        | The new value for the tx state. Can be `true`, `false`, or `"toggle"`.      |
+| xca       | The new value for the xca state. Can be `true`, `false`, or `"toggle"`.     |
+| headset   | The new value for the headset state. Can be `true`, `false`, or `"toggle"`. |
+
 ```json
 {
-  "type": "kTxBegin",
+  "type": "kSetStationState",
   "value": {
-    "pFrequenciesHz": [123000000, 118000000]
+    "frequency": 121700000,
+    "rx": "toggle"
   }
 }
 ```
 
-#### Example of kTxEnd message:
-- **@type**: the type of the message
-- **@value**: the frequencies which are being transmitted on
-- **JSON**: 
+## `kGetStationState`
+
+Returns the current state for the specified station. The following value properties are supported:
+
+| Property | Description                                                  |
+| -------- | ------------------------------------------------------------ |
+| callsign | The callsign of the station to get the status for. Required. |
+
 ```json
 {
-  "type": "kTxEnd",
+  "type": "kGetStationState",
   "value": {
-    "pFrequenciesHz": [123000000, 118000000]
+    "callsign": "SEA_GND"
   }
+}
+```
+
+## `kGetStationStates`
+
+Returns the current state for all stations in TrackAudio.
+
+```json
+{
+  "type": "kGetStationStates"
 }
 ```
 
 ## HTTP Endpoints
 
-/!\ **The HTTP endpoint is deprecated, please use websockets** /!\ 
+> [!WARNING]
+> The HTTP endpoint is no longer updated or supported. Use the websockets interface instead.
+
+TrackAudio runs an HTTP server on 0.0.0.0:49080.
 
 The following endpoints are implemented
 
@@ -100,6 +221,7 @@ GET /tx -> returns a comma delimited packet of each frequency that is currently 
 ```
 
 Examples:
+
 ```bash
 GET /transmitting -> EJU1652,LSGG_TWR
 GET /transmitting -> AFR007
@@ -108,6 +230,6 @@ GET /rx -> EGLL_N_TWR:118.700
 ```
 
 ## Limitations and notes
+
 - HTTPS is not supported
 - WSS is not supported
-- Sometimes, TrackAudio may send multiple kRxBegin messages with the same content: while this is being investigated, ensure that your software is able to filter out messages it already received.
