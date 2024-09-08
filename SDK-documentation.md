@@ -27,23 +27,41 @@ Sent whenever an individual station's state updates. The following value propert
 
 | Property  | Description                                       |
 | --------- | ------------------------------------------------- |
+| callsign | The callsign for the station. |
 | frequency | The frequency of the station whose state updated. |
 | headset   | True if the audio is routed to the headset.       |
+| isAvailable | True if the requested station is currently listed in TrackAudio. False if not. |
 | rx        | True if rx is enabled.                            |
 | tx        | True if tx is enabled.                            |
 | xc        | True if xc is enabled.                            |
 | xca       | True if xca is enabled.                           |
 
+Example response when the station is in TrackAudio:
+
 ```json
 {
   "type": "kStationStateUpdate",
   "value": {
+    "callsign": "SEA_E_TWR",
     "frequency": 119900000,
     "headset": true,
     "rx": true,
     "tx": true,
     "xc": false,
-    "xca": false
+    "xca": false,
+    "isAvailable": true,
+  }
+}
+```
+
+Example response when the station is not in TrackAudio:
+
+```json
+{
+  "type": "kStationStateUpdate",
+  "value": {
+    "callsign": "SEA_E_TWR",
+    "isAvailable": false,
   }
 }
 ```
