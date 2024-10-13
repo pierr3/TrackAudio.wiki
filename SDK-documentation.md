@@ -23,7 +23,7 @@ Sent when the TrackAudio voice connection state changes. The following value pro
 
 ### `kStationStateUpdate`
 
-Sent whenever an individual station's state updates. The following value properties are sent:
+Sent whenever an individual station's state updates, including when stations are added and removed. The following value properties are sent:
 
 | Property  | Description                                       |
 | --------- | ------------------------------------------------- |
