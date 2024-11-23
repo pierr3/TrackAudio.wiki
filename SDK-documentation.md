@@ -220,7 +220,7 @@ The following value properties are supported:
 {
   "type": "kAddStation",
   "value": {
-    "callsign": "SEA_TWR
+    "callsign": "SEA_TWR"
   }
 }
 ```
