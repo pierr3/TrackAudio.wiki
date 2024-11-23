@@ -199,6 +199,32 @@ Sent whenever a station state changes.
 
 The following messages can be sent to TrackAudio to trigger state changes or to request state information.
 
+## `kAddStation`
+
+Adds the station with the specified callsign to TrackAudio. If the station isn't already in TrackAudio a
+`kStationAdded` message will be returned once the station is added. If the station is already in TrackAudio
+a `kStationStateUpdate` message will be returned with the station's current state.
+
+There is no queueing provided by TrackAudio for this message and adding a station can take a few millseconds.
+Sending multiple `kAddStation` messages in succession without any delay between messages will result in
+some stations not getting added successfully. Either wait for the `kStationAdded`/`kStationStateUpdate` message
+to get returned, or add a small delay between each sent message.
+
+The following value properties are supported:
+
+| Property  | Description                                                                 |
+| --------- | --------------------------------------------------------------------------- |
+| callsign  | The callsign of the station to add. Required.                 |
+
+```json
+{
+  "type": "kAddStation",
+  "value": {
+    "callsign": "SEA_TWR
+  }
+}
+```
+
 ## `kSetStationState`
 
 Sets the states on the specified station. The following value properties are supported:
