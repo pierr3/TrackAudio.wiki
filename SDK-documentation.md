@@ -142,10 +142,10 @@ Sent when any station stops transmitting.
 
 Sent when a frequency receives an incoming transmission. The following value properties are sent:
 
-| Property  | Description                                              |
-| --------- | -------------------------------------------------------- |
-| callsign  | The callsign making the transmission.                    |
-| frequency | The frequency of the station receiving the transmission. |
+| Property     | Description                                              |
+| ------------ | -------------------------------------------------------- |
+| callsign     | The callsign making the transmission.                    |
+| pFrequencyHz | The frequency of the station receiving the transmission. |
 
 ```json
 {
@@ -161,10 +161,11 @@ Sent when a frequency receives an incoming transmission. The following value pro
 
 Sent when a frequency stops receiving an incoming transmission. The following value properties are sent:
 
-| Property  | Description                                              |
-| --------- | -------------------------------------------------------- |
-| callsign  | The callsign that stopped transmitting.                  |
-| frequency | The frequency of the station receiving the transmission. |
+| Property           | Description                                              |
+| ------------------ | -------------------------------------------------------- |
+| activeTransmitters | Array of callsigns still transmitting.                   |
+| callsign           | The callsign that stopped transmitting.                  |
+| pFrequencyHz       | The frequency of the station receiving the transmission. |
 
 ```json
 {
