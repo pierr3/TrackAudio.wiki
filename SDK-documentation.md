@@ -25,16 +25,18 @@ Sent when the TrackAudio voice connection state changes. The following value pro
 
 Sent whenever an individual station's state updates, including when stations are added and removed. The following value properties are sent:
 
-| Property  | Description                                       |
-| --------- | ------------------------------------------------- |
-| callsign | The callsign for the station. |
-| frequency | The frequency of the station whose state updated. |
-| headset   | True if the audio is routed to the headset.       |
-| isAvailable | True if the requested station is currently listed in TrackAudio. False if not. |
-| rx        | True if rx is enabled.                            |
-| tx        | True if tx is enabled.                            |
-| xc        | True if xc is enabled.                            |
-| xca       | True if xca is enabled.                           |
+| Property      | Description                                                                    |
+| ------------- | ------------------------------------------------------------------------------ |
+| callsign      | The callsign for the station.                                                  |
+| frequency     | The frequency of the station whose state updated.                              |
+| headset       | True if the audio is routed to the headset.                                    |
+| isAvailable   | True if the requested station is currently listed in TrackAudio. False if not. |
+| isOutputMuted | True if the station is muted.                                                  |
+| outputVolume  | The volume for the station. Range is 0-100.                                    |
+| rx            | True if rx is enabled.                                                         |
+| tx            | True if tx is enabled.                                                         |
+| xc            | True if xc is enabled.                                                         |
+| xca           | True if xca is enabled.                                                        |
 
 Example response when the station is in TrackAudio:
 
@@ -50,6 +52,8 @@ Example response when the station is in TrackAudio:
     "xc": false,
     "xca": false,
     "isAvailable": true,
+    "isOutputMuted": false,
+    "outputVolume": 80
   }
 }
 ```
@@ -88,7 +92,9 @@ Sent in response to a `kGetStationStates` message. The following value propertie
           "rx": true,
           "tx": true,
           "xc": false,
-          "xca": false
+          "xca": false,
+          "isOutputMuted": false,
+          "outputVolume": 80
         }
       },
       {
@@ -100,7 +106,9 @@ Sent in response to a `kGetStationStates` message. The following value propertie
           "rx": false,
           "tx": false,
           "xc": false,
-          "xca": false
+          "xca": false,
+          "isOutputMuted": true,
+          "outputVolume": 80
         }
       }
     ]
@@ -168,6 +176,23 @@ Sent when a frequency stops receiving an incoming transmission. The following va
 }
 ```
 
+### `kMainOutputVolumeChange`
+
+Sent when the main TrackAudio volume changes. The following value properties are sent:
+
+| Property | Description                         |
+| -------- | ----------------------------------- |
+| volume   | The current volume. Range is 0-100. |
+
+```json
+{
+  "type": "kMainOutputVolumeChange",
+  "value": {
+    "volume": 42
+  }
+}
+```
+
 ### `kFrequencyStateUpdate`
 
 > [!WARNING]
@@ -212,9 +237,9 @@ to get returned, or add a small delay between each sent message.
 
 The following value properties are supported:
 
-| Property  | Description                                                                 |
-| --------- | --------------------------------------------------------------------------- |
-| callsign  | The callsign of the station to add. Required.                 |
+| Property | Description                                   |
+| -------- | --------------------------------------------- |
+| callsign | The callsign of the station to add. Required. |
 
 ```json
 {
@@ -229,13 +254,14 @@ The following value properties are supported:
 
 Sets the states on the specified station. The following value properties are supported:
 
-| Property  | Description                                                                 |
-| --------- | --------------------------------------------------------------------------- |
-| frequency | The frequency of the station to set the state on. Required.                 |
-| rx        | The new value for the rx state. Can be `true`, `false`, or `"toggle"`.      |
-| tx        | The new value for the tx state. Can be `true`, `false`, or `"toggle"`.      |
-| xca       | The new value for the xca state. Can be `true`, `false`, or `"toggle"`.     |
-| headset   | The new value for the headset state. Can be `true`, `false`, or `"toggle"`. |
+| Property      | Description                                                                       |
+| ------------- | --------------------------------------------------------------------------------- |
+| frequency     | The frequency of the station to set the state on. Required.                       |
+| isOutputMuted | The new value for the isOutputMuted state. Can be `true`, `false`, or `"toggle"`. |
+| rx            | The new value for the rx state. Can be `true`, `false`, or `"toggle"`.            |
+| tx            | The new value for the tx state. Can be `true`, `false`, or `"toggle"`.            |
+| xca           | The new value for the xca state. Can be `true`, `false`, or `"toggle"`.           |
+| headset       | The new value for the headset state. Can be `true`, `false`, or `"toggle"`.       |
 
 ```json
 {
@@ -244,6 +270,53 @@ Sets the states on the specified station. The following value properties are sup
     "frequency": 121700000,
     "rx": "toggle"
   }
+}
+```
+
+### `kChangeStationVolume`
+
+Increases or decreases the volume on the specified frequency. The following value properties are supported:
+
+| Property  | Description                                                 |
+| --------- | ----------------------------------------------------------- |
+| frequency | The frequency of the station to set the state on. Required. |
+| amount    | The amount to adjust the volume by. Range is -100 to 100.   |
+
+```json
+{
+  "type": "kChangeStationVolume",
+  "value": {
+    "frequency": 121700000,
+    "amount": -2
+  }
+}
+```
+
+### `kChangeMainOutputVolume`
+
+Increases or decreases the main TrackAudio volume. The following value properties are supported:
+
+| Property | Description                                               |
+| -------- | --------------------------------------------------------- |
+| amount   | The amount to adjust the volume by. Range is -100 to 100. |
+
+```json
+{
+  "type": "kChangeMainOutputVolume",
+  "value": {
+    "amount": 1
+  }
+}
+```
+
+### `kGetMainOutputVolume`
+
+Returns the current value for the main TrackAudio volume. The response will be a `kMainOutputVolumeChange`
+message.
+
+```json
+{
+  "type": "kGetMainOutputVolume"
 }
 ```
 
