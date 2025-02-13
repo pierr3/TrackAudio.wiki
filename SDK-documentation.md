@@ -225,7 +225,7 @@ Sent whenever a station state changes.
 
 The following messages can be sent to TrackAudio to trigger state changes or to request state information.
 
-### `kPttPressed```
+### kPttPressed
 
 Starts transmitting on active Tx stations.
 
