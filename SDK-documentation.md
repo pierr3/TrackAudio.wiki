@@ -225,6 +225,26 @@ Sent whenever a station state changes.
 
 The following messages can be sent to TrackAudio to trigger state changes or to request state information.
 
+### `kPttPressed```
+
+Starts transmitting on active Tx stations.
+
+```json
+{
+   "type": "kPttPressed"
+}
+```
+
+### `kPttReleased```
+
+Stops transmitting on active Tx stations.
+
+```json
+{
+   "type": "kPttReleased"
+}
+```
+
 ### `kAddStation`
 
 Adds the station with the specified callsign to TrackAudio. If the station isn't already in TrackAudio a
