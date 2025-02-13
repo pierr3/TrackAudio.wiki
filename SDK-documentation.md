@@ -235,7 +235,7 @@ Starts transmitting on active Tx stations.
 }
 ```
 
-### `kPttReleased```
+### kPttReleased
 
 Stops transmitting on active Tx stations.
 
